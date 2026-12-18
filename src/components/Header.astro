@@ -1,0 +1,402 @@
+---
+import { profile } from '../data/profile';
+
+const navItems = [
+  { href: '#projects', label: 'Projects', index: '02' },
+  { href: '#experience', label: 'Experience', index: '03' },
+  { href: '#education', label: 'Education', index: '04' },
+  { href: '#channels', label: 'Channels', index: '05' },
+];
+---
+
+<header class="site-header">
+  <div class="shell header-bar">
+    <a class="wordmark" href="#top" aria-label={`${profile.shortName}, back to top`}>
+      <span class="wordmark-mark" aria-hidden="true">R</span>
+      <span class="wordmark-name">{profile.shortName}</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      <ul>
+        {
+          navItems.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button
+        class="theme-toggle mono"
+        type="button"
+        data-theme-toggle
+        aria-label="Switch to dark mode"
+      >
+        <span data-theme-label>Dark mode</span>
+      </button>
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Open menu"
+      >
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile primary" hidden>
+    <ul>
+      {
+        navItems.map((item) => (
+          <li>
+            <a href={item.href}>
+              <span>{item.label}</span>
+              <span class="mono mobile-index" aria-hidden="true">
+                {item.index}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const themeLabel = document.querySelector<HTMLElement>('[data-theme-label]');
+
+  if (themeToggle && themeLabel) {
+    const syncThemeControl = () => {
+      const isDark = root.dataset.theme === 'dark';
+      themeLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    };
+
+    syncThemeControl();
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = nextTheme;
+      try {
+        localStorage.setItem('portfolio-theme', nextTheme);
+      } catch {
+        // The theme still switches for this page view when storage is unavailable.
+      }
+      syncThemeControl();
+    });
+  }
+
+  const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  if (menuToggle && mobileNav) {
+    const setMenu = (open: boolean, returnFocus = false) => {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      mobileNav.hidden = !open;
+
+      if (!open && returnFocus) {
+        menuToggle.focus();
+      }
+    };
+
+    menuToggle.addEventListener('click', () => {
+      setMenu(mobileNav.hidden);
+    });
+
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !mobileNav.hidden) {
+        setMenu(false, true);
+      }
+    });
+
+    const desktopQuery = window.matchMedia('(min-width: 56rem)');
+    desktopQuery.addEventListener('change', (event) => {
+      if (event.matches && !mobileNav.hidden) {
+        setMenu(false);
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--page);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--header-h);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 1.02rem;
+    font-weight: 760;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  .wordmark-mark {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    background: var(--accent);
+    color: var(--accent-block-text);
+    font-size: 0.94rem;
+    font-weight: 860;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    transition:
+      background-color 0.18s var(--ease),
+      color 0.18s var(--ease);
+  }
+
+  .wordmark-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  @media (max-width: 23.4rem) {
+    .wordmark-name {
+      display: none;
+    }
+  }
+
+  .wordmark:hover .wordmark-mark {
+    background: var(--text);
+    color: var(--page);
+  }
+
+  .wordmark:active .wordmark-mark {
+    transform: translateY(1px);
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .desktop-nav ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.1rem, 2.2vw, 2.25rem);
+    padding: 0;
+    list-style: none;
+  }
+
+  .desktop-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+    transition: color 0.18s var(--ease);
+  }
+
+  .desktop-nav a::after {
+    content: "";
+    position: absolute;
+    right: 0.15rem;
+    bottom: 0.55rem;
+    left: 0.15rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.18s var(--ease);
+  }
+
+  .desktop-nav a:hover {
+    color: var(--accent-text);
+  }
+
+  .desktop-nav a:hover::after,
+  .desktop-nav a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .desktop-nav a:active {
+    transform: translateY(1px);
+  }
+
+  .header-actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 0.8rem;
+    border: 1px solid var(--rule);
+    font-size: 0.67rem;
+    white-space: nowrap;
+    transition:
+      background-color 0.18s var(--ease),
+      border-color 0.18s var(--ease),
+      color 0.18s var(--ease);
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--page);
+  }
+
+  .theme-toggle:active {
+    transform: translateY(1px);
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--rule);
+    transition:
+      background-color 0.18s var(--ease),
+      border-color 0.18s var(--ease),
+      color 0.18s var(--ease);
+  }
+
+  .menu-toggle:hover {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--page);
+  }
+
+  .menu-toggle:active {
+    transform: translateY(1px);
+  }
+
+  .menu-icon,
+  .menu-icon::before,
+  .menu-icon::after {
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    background: currentColor;
+    transition:
+      transform 0.18s var(--ease),
+      background-color 0.18s var(--ease);
+  }
+
+  .menu-icon {
+    position: relative;
+  }
+
+  .menu-icon::before,
+  .menu-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .menu-icon::before {
+    top: -5px;
+  }
+
+  .menu-icon::after {
+    top: 5px;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-icon {
+    background: transparent;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-icon::before {
+    transform: translateY(5px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-icon::after {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+
+  .mobile-nav {
+    border-top: 1px solid var(--rule);
+    background: var(--page);
+  }
+
+  .mobile-nav ul {
+    display: grid;
+    padding: 0.35rem var(--gutter) 1rem;
+    list-style: none;
+  }
+
+  .mobile-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 52px;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 1.35rem;
+    font-weight: 720;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .mobile-nav li:last-child a {
+    border-bottom: 0;
+  }
+
+  .mobile-index {
+    color: var(--accent-text);
+  }
+
+  .mobile-nav a:hover {
+    color: var(--accent-text);
+  }
+
+  .mobile-nav a:active {
+    transform: translateY(1px);
+  }
+
+  @media (min-width: 56rem) {
+    .desktop-nav {
+      display: block;
+    }
+
+    .menu-toggle,
+    .mobile-nav {
+      display: none;
+    }
+  }
+</style>

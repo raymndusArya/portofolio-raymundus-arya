@@ -1,0 +1,136 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section id="experience" class="experience inverse" aria-labelledby="experience-title">
+  <div class="shell experience-grid">
+    <header class="experience-head">
+      <div class="section-label" data-reveal>
+        <span class="index-tag" aria-hidden="true">03</span>
+        <p class="mono">Where I have worked</p>
+      </div>
+      <h2 id="experience-title" class="display experience-title" data-reveal style="--reveal-order: 1">
+        Experience
+      </h2>
+      <p class="experience-note" data-reveal style="--reveal-order: 2">
+        Placeholder roles. Swap in real organizations, dates, and outcomes.
+      </p>
+    </header>
+
+    <ol class="timeline">
+      {
+        profile.experience.map((item, index) => (
+          <li class="timeline-item" data-reveal style={`--reveal-order: ${index}`}>
+            <p class="timeline-period mono">{item.period}</p>
+            <div class="timeline-body">
+              <p class="timeline-org mono">{item.org}</p>
+              <h3 class="timeline-role">{item.role}</h3>
+              <p class="timeline-summary">{item.summary}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .experience {
+    padding-block: clamp(4.5rem, 8.5vw, 8.5rem);
+    background: var(--surface-inverse);
+    color: var(--text-inverse);
+  }
+
+  .experience-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    row-gap: clamp(2.5rem, 5vw, 3.5rem);
+    align-items: start;
+  }
+
+  .experience-head {
+    grid-column: 1 / -1;
+  }
+
+  .experience-head .section-label p {
+    color: var(--muted-inverse);
+  }
+
+  .experience-title {
+    margin-top: clamp(1.5rem, 2.5vw, 2.25rem);
+    font-size: clamp(2.6rem, 4.9vw, 4.7rem);
+  }
+
+  .experience-note {
+    max-width: 30ch;
+    margin-top: 1.35rem;
+    color: var(--muted-inverse);
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+
+  .timeline {
+    grid-column: 1 / -1;
+    padding: 0;
+    border-top: 1px solid var(--rule-inverse);
+    list-style: none;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.75rem;
+    padding-block: clamp(1.6rem, 2.8vw, 2.5rem);
+    border-bottom: 1px solid var(--rule-inverse);
+  }
+
+  .timeline-period {
+    padding-top: 0.2rem;
+    color: var(--accent-inverse);
+  }
+
+  .timeline-body {
+    min-width: 0;
+  }
+
+  .timeline-org {
+    color: var(--muted-inverse);
+  }
+
+  .timeline-role {
+    margin-top: 0.65rem;
+    font-size: clamp(1.55rem, 2.5vw, 2.4rem);
+    font-weight: 760;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+
+  .timeline-summary {
+    max-width: 50ch;
+    margin-top: 0.85rem;
+    color: var(--muted-inverse);
+    font-size: 0.98rem;
+    line-height: 1.58;
+  }
+
+  @media (min-width: 40rem) {
+    .timeline-item {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      column-gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .experience-head {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+      grid-column: 1 / 6;
+    }
+
+    .timeline {
+      grid-column: 7 / -1;
+    }
+  }
+</style>

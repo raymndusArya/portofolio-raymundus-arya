@@ -1,0 +1,265 @@
+---
+import { profile } from '../data/profile';
+
+const channels = profile.channels.map((channel) => {
+  const url = channel.url.trim();
+  const hasUrl = /^https:\/\/\S+$/.test(url);
+  const handle = channel.handle.trim();
+
+  return {
+    ...channel,
+    href: hasUrl ? url : undefined,
+    detail: handle ? `@${handle.replace(/^@/, '')}` : hasUrl ? 'Open profile' : 'Add profile URL',
+  };
+});
+---
+
+<section id="channels" class="channels" aria-labelledby="channels-title">
+  <div class="shell">
+    <header class="channels-head" data-reveal>
+      <div class="section-label">
+        <span class="index-tag" aria-hidden="true">05</span>
+        <p class="mono">Contact and channels</p>
+      </div>
+      <h2 id="channels-title" class="display channels-title">
+        Social<span class="channels-mark" aria-hidden="true"></span>
+      </h2>
+      <p class="channels-note">
+        Placeholder channels. Each row stays inactive until a real profile link is added, so there
+        are no dead links.
+      </p>
+    </header>
+
+    <ul class="channel-list">
+      {
+        channels.map((channel, index) => (
+          <li class="channel-row" data-reveal style={`--reveal-order: ${index + 1}`}>
+            {channel.href ? (
+              <a
+                class="channel-link"
+                href={channel.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="channel-name">{channel.name}</span>
+                <span class="channel-meta">
+                  <span class="mono">{channel.purpose}</span>
+                  <span class="channel-detail">{channel.detail}</span>
+                </span>
+                <span class="channel-end mono">
+                  <span>Open profile</span>
+                  <span class="channel-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </span>
+              </a>
+            ) : (
+              <div class="channel-static">
+                <span class="channel-name">{channel.name}</span>
+                <span class="channel-meta">
+                  <span class="mono">{channel.purpose}</span>
+                  <span class="channel-detail">{channel.detail}</span>
+                </span>
+                <span class="channel-end channel-soon mono">Coming soon</span>
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .channels {
+    padding-block: clamp(4.5rem, 9vw, 9rem) clamp(3.5rem, 6vw, 6rem);
+  }
+
+  .channels-head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    row-gap: 1.25rem;
+    align-items: end;
+    margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .channels-head .section-label {
+    grid-column: 1 / -1;
+    align-self: start;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--text);
+  }
+
+  .channels-title {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: flex-end;
+    font-size: clamp(2.75rem, 7.4vw, 6.75rem);
+  }
+
+  .channels-mark {
+    flex: none;
+    width: 0.17em;
+    height: 0.17em;
+    margin-bottom: 0.065em;
+    margin-left: 0.06em;
+    background: var(--accent);
+  }
+
+  .channels-note {
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: 46ch;
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+
+  .channel-list {
+    padding: 0;
+    border-top: 1px solid var(--text);
+    list-style: none;
+  }
+
+  .channel-row {
+    border-bottom: 1px solid var(--text);
+  }
+
+  .channel-link,
+  .channel-static {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.55rem;
+    align-items: center;
+    padding-block: 1.4rem 1.5rem;
+  }
+
+  .channel-name {
+    min-width: 0;
+    font-size: clamp(2.4rem, 12vw, 4.5rem);
+    font-weight: 840;
+    font-stretch: 106%;
+    line-height: 0.88;
+    letter-spacing: -0.05em;
+    overflow-wrap: anywhere;
+    transition:
+      color 0.18s var(--ease),
+      transform 0.18s var(--ease);
+  }
+
+  .channel-static .channel-name {
+    color: var(--muted);
+  }
+
+  .channel-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+
+  .channel-meta .mono {
+    color: var(--muted);
+  }
+
+  .channel-detail {
+    font-size: 0.98rem;
+    font-weight: 540;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .channel-static .channel-detail {
+    color: var(--muted);
+  }
+
+  .channel-end {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 0.55rem;
+    color: var(--accent-text);
+  }
+
+  .channel-soon {
+    gap: 0.5rem;
+    color: var(--text);
+  }
+
+  .channel-soon::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    background: var(--accent);
+  }
+
+  .channel-arrow {
+    display: inline-block;
+    font-size: 0.95rem;
+    line-height: 1;
+    transition: transform 0.18s var(--ease);
+  }
+
+  .channel-link:hover .channel-name {
+    color: var(--accent-text);
+    transform: translateX(0.3rem);
+  }
+
+  .channel-link:hover .channel-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .channel-link:active .channel-name {
+    transform: translate(0.3rem, 1px);
+  }
+
+  @media (min-width: 48rem) {
+    .channel-link,
+    .channel-static {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      column-gap: var(--col-gap);
+      row-gap: 0.55rem;
+    }
+
+    .channel-name {
+      grid-row: 1 / 3;
+    }
+
+    .channel-end {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .channels-title {
+      grid-column: 1 / 9;
+    }
+
+    .channels-note {
+      grid-column: 9 / -1;
+      max-width: 32ch;
+      padding-bottom: clamp(0.25rem, 0.7vw, 0.75rem);
+    }
+
+    .channel-link,
+    .channel-static {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) auto;
+      column-gap: var(--col-gap);
+      min-height: 7rem;
+      padding-block: clamp(1.3rem, 2.4vw, 2rem);
+    }
+
+    .channel-name {
+      grid-row: auto;
+      font-size: clamp(2.4rem, 6vw, 6rem);
+    }
+
+    .channel-end {
+      grid-column: auto;
+      justify-self: end;
+    }
+  }
+</style>

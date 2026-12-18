@@ -1,0 +1,252 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section id="top" class="intro" aria-labelledby="intro-title">
+  <div class="shell intro-shell">
+    <div class="intro-meta" data-reveal>
+      <span class="index-tag" aria-hidden="true">01</span>
+      <p class="mono">Introduction</p>
+      <p class="mono intro-meta-right">Portfolio</p>
+    </div>
+
+    <div class="intro-stage">
+      <h1 id="intro-title" class="intro-name" data-reveal style="--reveal-order: 1">
+        <span class="intro-line">{profile.firstName}</span>
+        <span class="intro-line intro-line-last">
+          {profile.lastName}<span class="intro-mark" aria-hidden="true"></span>
+        </span>
+      </h1>
+
+      <div class="intro-copy" data-reveal style="--reveal-order: 2">
+        <p class="intro-role">{profile.role}</p>
+        <p class="intro-tagline">{profile.tagline}</p>
+        <a class="intro-jump" href="#projects">
+          <span>View projects</span>
+          <span class="intro-jump-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+
+    <dl class="intro-facts" data-reveal style="--reveal-order: 3">
+      <div class="intro-fact">
+        <dt class="mono">Based in</dt>
+        <dd>{profile.location}</dd>
+      </div>
+      <div class="intro-fact">
+        <dt class="mono">Focus</dt>
+        <dd>{profile.focus}</dd>
+      </div>
+      <div class="intro-fact">
+        <dt class="mono">Status</dt>
+        <dd>{profile.status}</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .intro {
+    display: flex;
+    flex-direction: column;
+    padding-block: clamp(1.25rem, 2.6vh, 2rem) 0;
+  }
+
+  .intro-shell {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .intro-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .intro-meta-right {
+    margin-left: auto;
+    color: var(--muted);
+  }
+
+  .intro-stage {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    align-items: start;
+    padding-top: clamp(2.75rem, 10vh, 5rem);
+  }
+
+  .intro-name {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    font-size: clamp(2.35rem, 12vw, 11.25rem);
+    font-weight: 850;
+    font-stretch: 104%;
+    line-height: 0.82;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+  }
+
+  .intro-line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .intro-line-last {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .intro-mark {
+    flex: none;
+    width: 0.19em;
+    height: 0.19em;
+    margin-bottom: 0.06em;
+    margin-left: 0.06em;
+    background: var(--accent);
+  }
+
+  .intro-copy {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    max-width: 34rem;
+    margin-top: 2rem;
+  }
+
+  .intro-role {
+    padding-top: 0.85rem;
+    border-top: 2px solid var(--text);
+    font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+    font-weight: 680;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  .intro-tagline {
+    max-width: 34ch;
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .intro-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+    margin-top: 1.1rem;
+    padding-block: 0.45rem;
+    border-bottom: 2px solid var(--text);
+    font-size: 0.95rem;
+    font-weight: 680;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    transition:
+      border-color 0.18s var(--ease),
+      color 0.18s var(--ease);
+  }
+
+  .intro-jump-arrow {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    line-height: 1;
+    transition: transform 0.18s var(--ease);
+  }
+
+  .intro-jump:hover {
+    border-color: var(--accent-text);
+    color: var(--accent-text);
+  }
+
+  .intro-jump:hover .intro-jump-arrow {
+    transform: translateY(3px);
+  }
+
+  .intro-jump:active {
+    transform: translateY(1px);
+  }
+
+  .intro-facts {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-top: clamp(2rem, 5vh, 3.5rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .intro-fact {
+    min-width: 0;
+    padding: 0.85rem 0;
+  }
+
+  .intro-fact + .intro-fact {
+    border-top: 1px solid var(--rule);
+  }
+
+  .intro-fact:last-child {
+    padding-bottom: 1.35rem;
+  }
+
+  .intro-fact dt {
+    color: var(--muted);
+  }
+
+  .intro-fact dd {
+    margin-top: 0.3rem;
+    font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+    font-weight: 540;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 35rem) {
+    .intro-meta-right {
+      display: none;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .intro-facts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .intro-fact {
+      padding: 0.95rem 1.5rem 1.35rem 0;
+    }
+
+    .intro-fact + .intro-fact {
+      padding-left: clamp(1rem, 2vw, 2rem);
+      border-top: 0;
+      border-left: 1px solid var(--rule);
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .intro {
+      min-height: calc(100svh - var(--header-h));
+    }
+
+    .intro-stage {
+      margin-top: auto;
+      padding-top: clamp(3rem, 9vh, 7rem);
+    }
+
+    .intro-copy {
+      grid-row: 2;
+      grid-column: 9 / -1;
+      justify-self: start;
+      max-width: 24rem;
+      margin-top: clamp(1.5rem, 3vh, 2.25rem);
+      padding-bottom: 0;
+    }
+
+    .intro-facts {
+      margin-top: clamp(2rem, 5vh, 3.75rem);
+    }
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+import { profile } from '../data/profile';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="shell footer-inner" data-reveal>
+    <p class="mono">© {year} {profile.name}</p>
+    <p class="mono footer-note">Placeholder portfolio</p>
+    <a class="footer-top mono" href="#top">
+      <span>Back to top</span>
+      <span aria-hidden="true">↑</span>
+    </a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.15rem 1.5rem;
+    color: var(--muted);
+  }
+
+  .footer-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding-inline: 0.15rem;
+    color: var(--text);
+    transition: color 0.18s var(--ease);
+  }
+
+  .footer-top:hover {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .footer-top:active {
+    transform: translateY(1px);
+  }
+</style>
