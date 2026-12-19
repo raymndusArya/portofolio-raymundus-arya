@@ -109,7 +109,9 @@ export const profile = {
     // TODO: Add real profile URLs and handles (for example https://www.linkedin.com/in/your-handle).
     // A row becomes an active external link only when `url` is filled in.
     { name: 'LinkedIn', purpose: 'Professional profile', handle: '', url: 'https://www.linkedin.com/in/raymundus-arya-66484a427/' },
-    { name: 'GitHub', purpose: 'Code and repositories', handle: '', url: '' },
-    { name: 'GitLab', purpose: 'Code and repositories', handle: '', url: '' },
+    { name: 'GitHub', purpose: 'Code and repositories', handle: '', url: 'https://500px.com/p/capturedby_arya' },
+    { name: 'GitLab', purpose: 'Code and repositories', handle: '', url: 'https://gitlab.com/raymndusArya' },
+    { name: 'Instagram', purpose: 'Life', handle: '', url: 'https://www.instagram.com/raymndus_arya/?hl=en' },
+    { name: '500px', purpose: 'Photo Products', handle: '', url: 'https://500px.com/p/capturedby_arya'},
   ],
 } as const;
