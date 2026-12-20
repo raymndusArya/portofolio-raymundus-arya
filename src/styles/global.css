@@ -12,6 +12,7 @@
   --accent: #ff4d1f;
   --accent-text: #a82c0a;
   --accent-block-text: #11110f;
+  --bottom-vignette: rgba(17, 17, 15, 0.06);
 
   /* Inverted chapter (Experience). */
   --surface-inverse: #141412;
@@ -37,6 +38,7 @@
   --accent: #ff5c2b;
   --accent-text: #ff7a4d;
   --accent-block-text: #11110f;
+  --bottom-vignette: rgba(0, 0, 0, 0.28);
 
   --surface-inverse: #1f1f1b;
   --text-inverse: #f2eee4;
@@ -66,6 +68,16 @@ html {
   html {
     scroll-behavior: smooth;
   }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  height: clamp(3rem, 9vh, 5.5rem);
+  background: linear-gradient(to top, var(--bottom-vignette), transparent);
+  pointer-events: none;
 }
 
 body {

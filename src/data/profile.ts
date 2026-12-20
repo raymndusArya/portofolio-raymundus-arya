@@ -11,7 +11,7 @@ export const profile = {
     'Designing with 100% craftmanship.',
   location: 'Kudus, Central Java, Indonesia.',
   focus: 'Mobile frontend development',
-  status: 'Freelancing and studying',
+  status: 'Studying',
 
   projects: [
     {
@@ -30,7 +30,7 @@ export const profile = {
           height: 2700,
         },
         {
-          src: '/projects/logo.webp',
+          src: '/projects/image/logo.webp',
           alt: 'BitPlayer app icon.',
           width: 1024,
           height: 1024,
@@ -47,7 +47,7 @@ export const profile = {
       year: '2025 - Present',
       photos: [
         {
-          src: '/projects/CarePoint_IG_1080x1350_v5.webp',
+          src: '/projects/image/CarePoint_IG_1080x1350_v5.webp',
           alt: 'CarePoint consultation app promo screen.',
           width: 1080,
           height: 1350,
@@ -64,7 +64,25 @@ export const profile = {
       year: '2026',
       photos: [
         {
-          src: '/projects/project-placeholder-01.svg',
+          src: '/projects/image/project-placeholder-01.svg',
+          alt: 'Placeholder for a project photo, image 1 of 2.',
+          width: 1600,
+          height: 1000,
+        },
+      ],
+    },
+
+    {
+      kind: 'App',
+      title: 'ComeBuy',
+      summary:
+        'Fragrance online marketplace with user-friendly user interface.',
+      role: 'Frontend and functionality',
+      stack: ['Flutter', 'Dart', 'Figma', 'Mobile'],
+      year: '2026',
+      photos: [
+        {
+          src: '/projects/image/ComeBuy-logo.png',
           alt: 'Placeholder for a project photo, image 1 of 2.',
           width: 1600,
           height: 1000,
@@ -81,13 +99,6 @@ export const profile = {
       summary:
         'Vocational School',
     },
-    {
-      period: '[Month Year] to [Month Year]',
-      role: '[Role title]',
-      org: '[Organization or client]',
-      summary:
-        '[What you owned, who you worked with, and what changed because of your work.]',
-    },
   ],
 
   education: [
@@ -95,12 +106,14 @@ export const profile = {
       period: '2025 - Present',
       credential: 'SMK Raden Umar Said Kudus',
       org: 'Software Engineering',
+      mapsUrl: 'https://maps.app.goo.gl/4meHb11hZHJNJYBC9',
       note: 'Vocational School',
     },
     {
       period: '2022 - 2025',
       credential: 'SMP Kanisius Kudus',
       org: 'Private School',
+      mapsUrl: 'https://maps.app.goo.gl/wVkp3ZxVmpFAaRQ66',
       note: 'Regular Junior-high school in kudus',
     },
   ],

@@ -22,7 +22,7 @@ npm run preview
 
 1. Open `src/data/profile.ts`.
 2. Replace the name, role, tagline, location, focus, and status.
-3. Replace the bracketed project, experience, and education entries.
+3. Replace the bracketed project, experience, and education entries. Each education entry accepts a `mapsUrl`; fill it with a Google Maps link to show an "Open in Google Maps" button under the school name, or leave it empty to hide the button.
 4. Replace the placeholder project photos in `public/projects/` and update each project's `photos` array in `src/data/profile.ts` with real image paths, alt text, and dimensions. Selecting a project name opens its photo panel. A project with an empty `photos` array shows "Project photos coming soon" without a toggle.
 5. Add real HTTPS URLs and handles for LinkedIn, GitHub, and GitLab. A channel row stays marked "Coming soon" while its `url` is empty, and turns into an external link once a valid `https://` URL is added.
 
